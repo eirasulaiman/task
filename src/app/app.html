@@ -1,0 +1,81 @@
+
+
+<div class="container">
+  <div class="animated-background">
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
+    <div class="bubble bubble4"></div>
+    <div class="bubble bubble5"></div>
+  </div>
+
+  <div class="orange-cat">🐱</div>
+
+  <div class="content">
+    <div class="header">
+      <h1 class="title">✨ Eira's Tasks ✨</h1>
+      <p class="subtitle">Let's make today amazing!</p>
+    </div>
+    <button class="ai-suggest-btn" (click)="generateAI()">
+      <span class="btn-sparkle">✨</span>
+      <span>AI Suggest</span>
+    </button>
+
+    @if (aiSuggestion) {
+    <div class="ai-suggestion-card">
+      <div class="ai-card-shimmer"></div>
+      <div class="ai-card-top">
+        <span class="ai-badge">🌈 MOTIVATION</span>
+        <div class="ai-card-top-right">
+          <span class="ai-chip">✨ Stay Inspired</span>
+        </div>
+      </div>
+      <div class="ai-card-body">
+        <div class="ai-section-label">A little push for you</div>
+        <div class="suggestion-item">
+          <span class="suggestion-dot">✦</span>
+          <div class="suggestion-text" style="white-space: pre-line;">{{ aiSuggestion }}</div>
+        </div>
+      </div>
+      <div class="ai-card-footer">
+        <span class="footer-note">Based on your current focus</span>
+      </div>
+    </div>
+    }
+
+    <div class="input-section">
+      <input
+        type="text"
+        class="task-input"
+        placeholder="Add something wonderful..."
+        [(ngModel)]="newTask"
+        (keyup.enter)="addTask()"
+      />
+      <button class="add-btn" (click)="addTask()">
+        <span class="btn-icon">➕</span>
+        <span class="btn-text">Add</span>
+      </button>
+    </div>
+
+    <div class="tasks-section">
+      @if (tasks().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">🌸</div>
+          <p>No tasks yet, create one!</p>
+        </div>
+      } @else {
+        <ul class="task-list">
+          @for (task of tasks(); let i = $index; track task.id) {
+            <li class="task-item" [style.animation-delay]="(i * 0.1) + 's'">
+              <span class="task-text">{{ task.text }}</span>
+              <button class="delete-btn" (click)="removeTask(task.id)">🗑️</button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+</div>
+</div>
+ 
+
+<router-outlet></router-outlet>
